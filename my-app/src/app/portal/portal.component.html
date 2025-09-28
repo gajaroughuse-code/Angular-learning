@@ -1,0 +1,93 @@
+<!-- <p>portal works!</p>
+<h1>{{userName}}</h1>
+<img [src]="importurl" alt="" (click)="imageselect(1)" class="main-image">
+<div>
+<img [src]="img0" alt="" class="main-img">
+<img [src]="img1" alt="" class="main-img">
+<img [src]="img2" alt="" class="main-img">
+<img [src]="img3" alt="" class="main-img">
+</div>
+<input type="text" (input)="getInputValues($event)">
+<p>{{userSearch}}</p>
+<div>
+    @if(Subscribe){
+        <p>Please Subscribe</p>
+        <button class="btngr" (click)="sub()">Subscribe</button>
+    }
+    @else(){
+        <p>You are member</p>
+        <button class="btnscb" (click)="sub()">Unsubscribe</button>
+    }
+</div>
+<h1>{{count}}</h1>
+<button class="count" (click)="count1()">+1</button>
+<button class="count" (click)="count2()">-1</button>
+<button class="count" (click)="count3()">Reset</button>
+<button class="count" (click)="count4()">+5</button>
+<button class="count" (click)="count5()">-5</button> -->
+<div>
+    @if(showme){
+        <button class="show" (click)="show()">show me</button>
+    }
+    @else(){
+        <button class="image" (click)="show()">back</button>
+        <img [src]="importurl" alt="">
+    }
+</div>
+<input type="text"[(ngModel)]="UserInputValue">
+<p>{{UserInputValue}}</p>
+<!--Structural directive (loop)-->
+@for(data of Personlist;track data){
+    <p>{{data}}</p>
+}
+<p>Begins</p>
+@for(data of AllItems;track data){
+    @if(data.mark>0){
+        <p>{{data.name}} - {{data.mark}} - {{data.location}} - 
+            <span [ngClass]="data.mark > 5 ? 'Success-text' : 'Error-text'">{{data.mark > 5 ? 'PASS' : 'FAIL'}}</span></p>
+    }
+}
+@if(ShowStatus){
+    <p>Success</p>
+}
+@else{
+    <p>Try Again</p>
+}
+<form [formGroup]="myForm">
+    <div>
+        <label for="">First Name</label>
+        <input type="text" formControlName="fName">
+    </div>
+    <div>
+        <label for="">Last Name</label>
+        <input type="text" formControlName="lName">
+    </div>
+    <div>
+        <label for=""> Password </label>
+        <input type="password" formControlName="pin">
+    </div>
+    <div>
+        <button (click)="submit()">Submit</button>
+    </div>
+</form>
+@if(formList.length >0){
+    <table border="1">
+        <tr>
+            <th>FName</th>
+            <th>LName</th>
+            <th>Password</th>
+            <th>Action</th>
+        </tr>
+    @for(data of formList; track data){
+        <tr>
+            <td>{{data.fName}}</td>
+            <td>{{data.lName}}</td>
+            <td>{{data.pin}}</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+    }
+    </table>
+}
