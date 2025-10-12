@@ -22,6 +22,7 @@ export class PortalComponent {
   img2: string = "./assests/img2.webp"
   img3: string = "./assests/img3.webp"
   userSearch: any = 'apple'
+  editId: any = null
   getInputValues(event: any){
     console.log(event.target.value);
     this.userSearch = event.target.value
@@ -85,18 +86,41 @@ myForm!: FormGroup
   ){
     this.myFormFun()
   }
-  myFormFun(){
+  myFormFun( data ? : any ){
     this.myForm = this.fb.group({
-      fName:[],
-      lName: [],
-      pin: []
+      fName:[data ? data.fName : ''],
+      lName: [data ? data.lName : ''],
+      pin: [data ? data.pin : '']
     })
   }
   formList: any = []
   submit(){
     console.log(this.myForm.getRawValue());
     const result = this.myForm.getRawValue()
-    this.formList.push(result)
+    if(this.editId == null){
+      this.formList.push(result);
+    }
+    else{
+      this.formList.splice(this.editId, 1, result)
+      this.editId = null
+    }
     this.myForm.reset()
+  }
+  deleteRecord(index: any, id: number){ 
+  const confirmDelete = confirm('Are you sure you want to delete this record?');
+
+  if (confirmDelete) {
+    // perform delete logic here
+    this.formList.splice(index, 1)
+    alert('Record deleted successfully!');
+  } else {
+    alert('Delete cancelled.');
+  }
+  }
+  editRecord(data: any, index: any){
+    console.log(data);
+    console.log(index);
+    this.myFormFun(data)
+    this.editId = index
   }
 }

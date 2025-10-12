@@ -67,7 +67,7 @@
         <input type="password" formControlName="pin">
     </div>
     <div>
-        <button (click)="submit()">Submit</button>
+        <button (click)="submit()">{{editId !=null ? 'Update' : 'Submit'}}</button>
     </div>
 </form>
 @if(formList.length >0){
@@ -78,14 +78,14 @@
             <th>Password</th>
             <th>Action</th>
         </tr>
-    @for(data of formList; track data){
+    @for(data of formList; track data; let i = $index ){
         <tr>
             <td>{{data.fName}}</td>
             <td>{{data.lName}}</td>
             <td>{{data.pin}}</td>
             <td>
-                <button>Edit</button>
-                <button>Delete</button>
+                <button (click)="editRecord(data,i)">Edit</button>
+                <button (click)="deleteRecord(i, 1)">Delete</button>
             </td>
         </tr>
     }
