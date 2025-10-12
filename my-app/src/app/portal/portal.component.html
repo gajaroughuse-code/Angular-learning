@@ -85,9 +85,12 @@
             <td>{{data.pin}}</td>
             <td>
                 <button (click)="editRecord(data,i)">Edit</button>
-                <button (click)="deleteRecord(i, 1)">Delete</button>
+                <button (click)="deleteRecord(i)">Delete</button>
             </td>
         </tr>
     }
     </table>
 }
+<button (click)="changeName()">Change</button>
+<p>Child data - {{childData}}</p>
+<app-child [parentData]="PersonName" (childData)="getChildData($event)"></app-child>

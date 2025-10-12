@@ -1,6 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ChildComponent } from '../child/child.component';
 
 @Component({
   selector: 'app-portal',
@@ -8,7 +9,8 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
     FormsModule ,
     NgClass,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    ChildComponent
   ],
   templateUrl: './portal.component.html',
   styleUrl: './portal.component.scss'
@@ -23,6 +25,7 @@ export class PortalComponent {
   img3: string = "./assests/img3.webp"
   userSearch: any = 'apple'
   editId: any = null
+  PersonName: any = 'Gaja SN'
   getInputValues(event: any){
     console.log(event.target.value);
     this.userSearch = event.target.value
@@ -106,21 +109,33 @@ myForm!: FormGroup
     }
     this.myForm.reset()
   }
-  deleteRecord(index: any, id: number){ 
-  const confirmDelete = confirm('Are you sure you want to delete this record?');
-
-  if (confirmDelete) {
-    // perform delete logic here
+  deleteRecord(index: any){ 
+    if(this.editId == index){
+      alert("this is already in edit mode");
+      return;
+    }
+    if(index<this.editId){
+      this.editId--;
+    }
     this.formList.splice(index, 1)
-    alert('Record deleted successfully!');
-  } else {
-    alert('Delete cancelled.');
-  }
   }
   editRecord(data: any, index: any){
     console.log(data);
     console.log(index);
     this.myFormFun(data)
     this.editId = index
+  }
+  changeName(){
+    if(this.PersonName == 'gaja SN'){
+      this.PersonName='gaja'
+    }
+    else{
+      this.PersonName='gaja SN'
+    }
+  }
+  childData: any
+  getChildData(data: any){
+    console.log(data)
+    this.childData = data
   }
 }
